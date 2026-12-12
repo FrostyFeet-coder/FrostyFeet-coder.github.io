@@ -41,7 +41,7 @@ update();
 const CK='a2z-sync';let cfg={};try{cfg=JSON.parse(localStorage.getItem(CK))||{}}catch(e){}
 const bar=document.querySelector('.bar'),sb=el('button','','Sync'),pn=el('form','bar'),msg=el('span','mut'),repo=el('input'),tok=el('input'),go=el('button','','Save and sync'),ex=el('button','','Export'),im=el('input');
 repo.placeholder='owner/private-repo';repo.value=cfg.repo||'';tok.type='password';tok.placeholder='GitHub fine-grained token';tok.value=cfg.tok||'';im.type='file';im.accept='.json';repo.name='username';repo.autocomplete='username';tok.name='password';tok.autocomplete='current-password';go.type='submit';ex.type='button';
-pn.append(repo,tok,go,ex,el('span','mut','Import:'),im);pn.hidden=true;pn.style.position='static';bar.appendChild(sb);bar.after(pn,msg);sb.onclick=()=>{pn.style.display=pn.style.display==='none'?'flex':'none'};pn.hidden=false;pn.style.display='none';
+pn.append(repo,tok,go,ex,el('span','mut','Import:'),im);pn.hidden=true;pn.style.position='static';bar.appendChild(sb);bar.after(pn,msg);sb.onclick=()=>{pn.style.display=pn.style.display==='none'?'flex':'none'};pn.hidden=false;pn.style.display=cfg.tok?'none':'flex';
 const merge=o=>{let n=0;for(const k in o){if(!st[k]||(o[k].t||0)>(st[k].t||0)){st[k]=o[k];n++}}if(n)save();return n};
 const enc=s=>btoa(Array.from(new TextEncoder().encode(s),b=>String.fromCharCode(b)).join(''));
 const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.split(String.fromCharCode(10)).join('')),c=>c.charCodeAt(0)));
